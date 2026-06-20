@@ -1,0 +1,42 @@
+name: scan
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  ghostchain-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install ghostchain
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e .
+
+      - name: Run ghostchain on fixtures
+        # The fixtures are intentionally vulnerable, so do not fail the run here.
+        run: |
+          ghostchain scan tests/fixtures/contracts \
+            --format sarif \
+            --output ghostchain.sarif \
+            --fail-on critical || true
+
+      - name: Upload SARIF
+        uses: github/codeql-action/upload-sarif@v3
+        continue-on-error: true
+        with:
+          sarif_file: ghostchain.sarif
+          category: ghostchain

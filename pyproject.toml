@@ -1,0 +1,62 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ghostchain"
+version = "0.1.0"
+description = "Static analysis security auditor for Solidity smart contracts mapped to the SWC registry"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "joemunene-by" }]
+keywords = ["solidity", "security", "static-analysis", "smart-contracts", "swc", "sarif", "audit"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security",
+    "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = [
+    "typer>=0.12.0",
+    "rich>=13.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.5.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/joemunene-by/ghostchain"
+Repository = "https://github.com/joemunene-by/ghostchain"
+Issues = "https://github.com/joemunene-by/ghostchain/issues"
+
+[project.scripts]
+ghostchain = "ghostchain.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ghostchain"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "W", "C4", "SIM"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["B011"]
+# Typer relies on function-call defaults (typer.Option/Argument) by design.
+"src/ghostchain/cli.py" = ["B008"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
