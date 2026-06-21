@@ -1,4 +1,8 @@
-# ghostchain
+<p align="center">
+  <img src="assets/logo.svg" width="120" height="120" alt="ghostchain logo">
+</p>
+
+<h1 align="center">ghostchain</h1>
 
 ghostchain is a static analysis security auditor for Solidity smart contracts.
 It scans `.sol` source for well-known vulnerability patterns, maps each finding
